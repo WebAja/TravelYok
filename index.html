@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelTop — Jelajahi Destinasi Terbaik Indonesia</title>
+  <meta name="description" content="TravelTop membantu Anda menjelajahi berbagai destinasi terbaik di Indonesia dengan proses booking yang mudah, nyaman, dan terpercaya.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="TravelTop — Jelajahi Destinasi Terbaik Indonesia">
+  <meta property="og:description" content="Agensi travel terpercaya untuk paket wisata ke seluruh Indonesia. Booking mudah via WhatsApp.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==================== GLOBAL STYLES ==================== */
+    :root {
+      --primary: #0284C7;
+      --primary-dark: #0369A1;
+      --primary-light: #E0F2FE;
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --dark-blue: #0F172A;
+      --slate-800: #1E293B;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-100: #F1F5F9;
+      --bg-light: #F8FAFC;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 16px 32px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--slate-800);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+      letter-spacing: -0.5px;
+    }
+
+    .section-title p {
+      color: var(--slate-500);
+      margin-top: 10px;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--dark-blue);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--dark-blue);
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--white);
+      transition: var(--transition);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-md);
+      padding: 4px 0;
+    }
+
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-subtitle {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--slate-600);
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--dark-blue);
+      cursor: pointer;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(2, 132, 199, 0.6) 100%), 
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: var(--white);
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-badge i {
+      color: var(--accent);
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero-content h1 span {
+      color: var(--accent);
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 36px;
+      max-width: 580px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Operational Card Floating in Hero */
+    .hero-hours-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      color: var(--dark-blue);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hours-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hours-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .hours-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .hours-time {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .hours-support {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==================== TRUST / QUICK SERVICE ==================== */
+    .quick-service {
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 80px;
+    }
+
+    .quick-service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .service-text h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 4px;
+    }
+
+    .service-text p {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    /* ==================== DESTINATIONS SECTION ==================== */
+    .destinations {
+      padding: 40px 0 80px;
+    }
+
+    .category-filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      background: var(--white);
+      color: var(--slate-600);
+      border: 1px solid rgba(0,0,0,0.08);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .destination-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .destination-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-image {
+      position: relative;
+      height: 190px;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .destination-card:hover .card-image img {
+      transform: scale(1.08);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .card-rating {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--white);
+      color: var(--dark-blue);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-rating i {
+      color: var(--accent);
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-location {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--slate-100);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .card-price {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.7rem;
+      color: var(--slate-500);
+    }
+
+    .price-amount {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .card-btn {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .card-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .view-all-container {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* ==================== ABOUT SECTION ==================== */
+    .about {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 450px;
+    }
+
+    .about-content h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      color: var(--slate-600);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .about-benefits {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--dark-blue);
+      font-size: 0.95rem;
+    }
+
+    .benefit-item i {
+      color: var(--primary);
+      background: var(--primary-light);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    /* ==================== WHY CHOOSE US ==================== */
+    .why-choose {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--white);
+      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .why-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 20px;
+    }
+
+    .why-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--slate-500);
+    }
+
+    /* ==================== CTA BANNER ==================== */
+    .cta-section {
+      padding: 80px 0;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 132, 199, 0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      border-radius: var(--radius-lg);
+      padding: 60px 40px;
+      text-align: center;
+      color: var(--white);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-banner h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-hours {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==================== TESTIMONIALS ==================== */
+    .testimonials {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .testimonial-slider {
+      position: relative;
+      overflow: hidden;
+      padding: 10px 0 50px;
+    }
+
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      min-width: calc(33.333% - 16px);
+      background: var(--bg-light);
+      padding: 28px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-100);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .reviewer-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .reviewer-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .reviewer-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+
+    .reviewer-info p {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .review-date {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      margin-top: 14px;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .slider-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--slate-100);
+      color: var(--dark-blue);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .slider-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--slate-500);
+      opacity: 0.3;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dot.active {
+      opacity: 1;
+      background: var(--primary);
+      width: 24px;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==================== FAQ SECTION ==================== */
+    .faq {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--dark-blue);
+      font-size: 1.05rem;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+      padding: 0 24px;
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 0 24px 20px;
+      transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      background: var(--accent);
+      color: var(--dark-blue);
+    }
+
+    /* ==================== CONTACT SECTION ==================== */
+    .contact {
+      padding: 80px 0;
+      background: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 4px;
+    }
+
+    .contact-details p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--slate-100);
+      color: var(--dark-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      min-height: 350px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 70px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .logo-text {
+      color: var(--white);
+    }
+
+    .footer-brand p {
+      color: var(--slate-500);
+      margin: 16px 0 24px;
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .footer-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      color: var(--slate-500);
+    }
+
+    .footer-legal a:hover {
+      color: var(--white);
+    }
+
+    /* ==================== FLOATING WHATSAPP ==================== */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #25D366;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.1);
+    }
+
+    .floating-wa .tooltip {
+      position: absolute;
+      right: 70px;
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+
+    .floating-wa:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* ==================== MODAL BOOKING ==================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 550px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: modalFade 0.3s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.25rem;
+      color: var(--slate-500);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-header {
+      margin-bottom: 24px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+    }
+
+    .modal-header p {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark-blue);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-100);
+      background: var(--bg-light);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      background: var(--white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: #25D366;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .submit-btn:hover {
+      background: #1eb956;
+    }
+
+    /* ==================== RESPONSIVE DESIGN ==================== */
+    @media (max-width: 1024px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        margin: 0 auto 36px;
+      }
+      .hero-cta {
+        justify-content: center;
+      }
+      .quick-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .testimonial-card {
+        min-width: calc(50% - 12px);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: center;
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .mobile-toggle {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .quick-service-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .testimonial-card {
+        min-width: 100%;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-container">
+      <a href="#home" class="logo">
+        <span class="logo-text">TravelTop</span>
+        <span class="logo-subtitle">TRAVEL AGENCY</span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#tentang" class="nav-link">Tentang Kami</a></li>
+        <li><a href="#layanan" class="nav-link">Layanan</a></li>
+        <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <button class="btn btn-primary" onclick="openBookingModal()">Booking Sekarang</button>
+        <div class="mobile-toggle" id="mobile-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container hero-wrapper">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-plane-departure"></i> EXPLORE INDONESIA
+        </div>
+        <h1>Jelajahi Indonesia,<br>Ciptakan <span>Momen Tak Terlupakan</span></h1>
+        <p>Temukan destinasi terbaik Indonesia dan nikmati perjalanan yang nyaman, aman, dan berkesan bersama TravelTop.</p>
+        <div class="hero-cta">
+          <a href="#layanan" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Jelajahi Destinasi</a>
+          <button class="btn btn-outline" onclick="openBookingModal()"><i class="fa-solid fa-calendar-check"></i> Booking Sekarang</button>
+        </div>
+      </div>
+
+      <!-- OPERATIONAL HOURS CARD -->
+      <div class="hero-hours-card">
+        <div class="hours-header">
+          <div class="hours-icon">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+          <div>
+            <div class="hours-title">Jam Operasional</div>
+            <div style="font-size: 0.8rem; color: var(--slate-500);">Senin – Minggu</div>
+          </div>
+        </div>
+        <div class="hours-time">08.00 – 21.00 WIB</div>
+        <div class="hours-support">
+          <i class="fa-solid fa-headset" style="color: var(--primary);"></i> Customer Support siap membantu perjalanan Anda.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK SERVICE / TRUST SECTION -->
+  <div class="container quick-service">
+    <div class="quick-service-grid">
+      <div class="service-item">
+        <div class="service-icon"><i class="fa-solid fa-tags"></i></div>
+        <div class="service-text">
+          <h4>Harga Transparan</h4>
+          <p>Harga jelas tanpa biaya tersembunyi.</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <div class="service-text">
+          <h4>Customer Support</h4>
+          <p>Tim kami siap membantu kebutuhan perjalanan Anda.</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="service-text">
+          <h4>Destinasi Pilihan</h4>
+          <p>Pilihan destinasi menarik di seluruh Indonesia.</p>
+        </div>
+      </div>
+
+      <div class="service-item">
+        <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="service-text">
+          <h4>Booking Aman</h4>
+          <p>Proses booking mudah dan aman.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION LAYANAN / DESTINASI -->
+  <section id="layanan" class="destinations">
+    <div class="container">
+      <div class="section-title">
+        <span>Destinasi Impian</span>
+        <h2>Destinasi Populer</h2>
+        <p>Temukan destinasi favorit untuk perjalanan Anda.</p>
+      </div>
+
+      <!-- FILTER KATEGORI -->
+      <div class="category-filter">
+        <button class="filter-btn active" onclick="filterCategory('Populer')">Populer</button>
+        <button class="filter-btn" onclick="filterCategory('Gunung')">Gunung</button>
+        <button class="filter-btn" onclick="filterCategory('Pantai')">Pantai</button>
+        <button class="filter-btn" onclick="filterCategory('Monumen')">Monumen</button>
+        <button class="filter-btn" onclick="filterCategory('Candi')">Candi</button>
+        <button class="filter-btn" onclick="filterCategory('Alam')">Alam</button>
+        <button class="filter-btn" onclick="filterCategory('Budaya')">Budaya</button>
+        <button class="filter-btn" onclick="filterCategory('Kota')">Kota</button>
+        <button class="filter-btn" onclick="filterCategory('Keluarga')">Keluarga</button>
+        <button class="filter-btn" onclick="filterCategory('Lainnya')">Lainnya</button>
+      </div>
+
+      <!-- GRID DESTINASI -->
+      <div class="destinations-grid" id="destinations-grid">
+        <!-- JS rendered cards -->
+      </div>
+
+      <div class="view-all-container">
+        <button class="btn btn-secondary" onclick="showAllDestinations()">Lihat Semua Destinasi (20)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TENTANG KAMI -->
+  <section id="tentang" class="about">
+    <div class="container about-wrapper">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="Wisata Indonesia TravelTop">
+      </div>
+      <div class="about-content">
+        <span style="color: var(--primary); font-weight: 700; letter-spacing: 1px; font-size: 0.85rem;">TENTANG TRAVELTOP</span>
+        <h2>Perjalanan Lebih Mudah, Momen Lebih Berkesan</h2>
+        <p>TravelTop hadir untuk membantu Anda menemukan dan menikmati berbagai destinasi terbaik di Indonesia dengan perjalanan yang nyaman, praktis, dan berkesan.</p>
+        <p>Kami menyediakan berbagai pilihan destinasi untuk perjalanan pribadi, keluarga, pasangan, maupun rombongan.</p>
+        
+        <div class="about-benefits">
+          <div class="benefit-item"><i class="fa-solid fa-check"></i> Destinasi pilihan</div>
+          <div class="benefit-item"><i class="fa-solid fa-check"></i> Booking mudah</div>
+          <div class="benefit-item"><i class="fa-solid fa-check"></i> Customer support</div>
+          <div class="benefit-item"><i class="fa-solid fa-check"></i> Perjalanan nyaman</div>
+          <div class="benefit-item"><i class="fa-solid fa-check"></i> Harga transparan</div>
+        </div>
+
+        <a href="#layanan" class="btn btn-primary">Lihat Destinasi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION WHY CHOOSE TRAVELTOP -->
+  <section class="why-choose">
+    <div class="container">
+      <div class="section-title">
+        <span>Keunggulan Kami</span>
+        <h2>Kenapa Memilih TravelTop?</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-compass"></i></div>
+          <h3>Destinasi Pilihan</h3>
+          <p>Kami membantu Anda menemukan destinasi menarik di seluruh Indonesia.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-sliders"></i></div>
+          <h3>Paket Fleksibel</h3>
+          <p>Pilih perjalanan sesuai kebutuhan dan budget Anda.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-face-smile"></i></div>
+          <h3>Pengalaman Berkesan</h3>
+          <p>Nikmati perjalanan dengan pengalaman yang lebih nyaman.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Customer Support</h3>
+          <p>Tim TravelTop siap membantu sebelum dan selama perjalanan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER SECTION -->
+  <section class="cta-section container">
+    <div class="cta-banner">
+      <h2>Siap Memulai Perjalananmu?</h2>
+      <p>Pilih destinasi favoritmu dan mulai rencanakan perjalanan bersama TravelTop.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary" onclick="openBookingModal()">Booking Sekarang</button>
+        <a href="#layanan" class="btn btn-outline">Lihat Destinasi</a>
+      </div>
+      <div class="cta-hours">
+        <i class="fa-regular fa-clock"></i> Jam Operasional: 08.00 – 21.00 WIB
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TESTIMONI -->
+  <section id="testimoni" class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <span>Ulasan Pelanggan</span>
+        <h2>Apa Kata Mereka?</h2>
+      </div>
+
+      <div class="testimonial-slider">
+        <div class="testimonial-track" id="testimonial-track">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Sarah Wijaya" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Sarah Wijaya</h4>
+                  <p>Yogyakarta</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Perjalanan bersama TravelTop sangat nyaman. Proses booking mudah dan respon admin juga cepat.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 2 minggu lalu</div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Andi Pratama" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Andi Pratama</h4>
+                  <p>Jakarta</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Destinasinya bagus dan pelayanan sangat membantu. Recommended untuk perjalanan bersama keluarga.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 1 bulan lalu</div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" alt="Rina Putri" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Rina Putri</h4>
+                  <p>Bandung</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Booking sangat mudah dan informasinya jelas dari awal sampai perjalanan selesai.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 3 minggu lalu</div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Budi Santoso" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Budi Santoso</h4>
+                  <p>Surabaya</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Paket Bromo yang diambil luar biasa! Driver ramah dan penginapan sangat bersih.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 1 bulan lalu</div>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Dewi Lestari" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Dewi Lestari</h4>
+                  <p>Semarang</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Admin via WA fast respon banget! Liburan ke Bali tanpa ribet sama sekali.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 2 bulan lalu</div>
+          </div>
+
+          <!-- Testimonial 6 -->
+          <div class="testimonial-card">
+            <div>
+              <div class="reviewer-header">
+                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80" alt="Fajri Ramadhan" class="reviewer-img">
+                <div class="reviewer-info">
+                  <h4>Fajri Ramadhan</h4>
+                  <p>Medan</p>
+                </div>
+              </div>
+              <div class="review-stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="review-text">“Raja Ampat tour dengan TravelTop memuaskan. Harga terjangkau untuk fasilitas premium.”</p>
+            </div>
+            <div class="review-date">Ulasan Google • 2 minggu lalu</div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <div class="section-title">
+        <span>Pertanyaan Populer</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question">
+            1. Bagaimana cara melakukan booking?
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Pilih destinasi, klik Booking Sekarang, isi form, kemudian lanjutkan booking melalui WhatsApp TravelTop.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            2. Apakah TravelTop melayani perjalanan ke seluruh Indonesia?
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Ya. TravelTop menyediakan layanan perjalanan ke berbagai destinasi di seluruh Indonesia.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            3. Bagaimana cara mendapatkan informasi harga?
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Harga dapat dilihat pada layanan yang tersedia atau ditanyakan langsung kepada tim TravelTop melalui WhatsApp.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            4. Bagaimana cara menghubungi TravelTop?
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Anda dapat menghubungi TravelTop melalui WhatsApp atau kontak yang tersedia pada bagian Kontak.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK SECTION -->
+  <section id="kontak" class="contact">
+    <div class="container">
+      <div class="section-title">
+        <span>Hubungi Kami</span>
+        <h2>Hubungi TravelTop</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="contact-details">
+              <h4>WhatsApp</h4>
+              <p>+62 813-2763-271</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+            <div class="contact-details">
+              <h4>Email</h4>
+              <p>info@traveltop.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-regular fa-clock"></i></div>
+            <div class="contact-details">
+              <h4>Jam Operasional</h4>
+              <p>Senin – Minggu (08.00 – 21.00 WIB)</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-solid fa-share-nodes"></i></div>
+            <div class="contact-details">
+              <h4>Follow Us</h4>
+              <div class="social-links">
+                <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <a href="https://wa.me/628132763271" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-whatsapp"></i> Chat via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- GOOGLE MAPS -->
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126498.49007358704!2d110.339825!3d-7.797068!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5787bd5b6bc5%3A0x21723fd4d3684f71!2sYogyakarta%2C%20Special%20Region%20of%20Yogyakarta!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-text">TravelTop</span>
+            <span class="logo-subtitle">TRAVEL AGENCY</span>
+          </div>
+          <p>Partner perjalananmu untuk menjelajahi destinasi terbaik Indonesia.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Destinasi</h4>
+          <ul class="footer-links">
+            <li><a href="#layanan" onclick="filterCategory('Populer')">Bali</a></li>
+            <li><a href="#layanan" onclick="filterCategory('Populer')">Yogyakarta</a></li>
+            <li><a href="#layanan" onclick="filterCategory('Populer')">Lombok</a></li>
+            <li><a href="#layanan" onclick="filterCategory('Populer')">Bromo</a></li>
+            <li><a href="#layanan" onclick="filterCategory('Populer')">Raja Ampat</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Customer Support</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/628132763271">WhatsApp: +62 813-2763-271</a></li>
+            <li><a href="mailto:info@traveltop.com">Email: info@traveltop.com</a></li>
+            <li><a href="#kontak">Jam Operasional: 08.00 – 21.00 WIB</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 TravelTop. All Rights Reserved.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/628132763271" class="floating-wa" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="tooltip">Chat dengan TravelTop</span>
+  </a>
+
+  <!-- MODAL FORM BOOKING -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <div class="modal-close" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></div>
+      <div class="modal-header">
+        <h3>Form Booking TravelTop</h3>
+        <p>Isi data perjalanan Anda dan lanjutkan booking via WhatsApp.</p>
+      </div>
+
+      <form class="booking-form" id="bookingForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap</label>
+          <input type="text" id="nama" required placeholder="Contoh: Budi Santoso">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="whatsapp">Nomor WhatsApp</label>
+            <input type="tel" id="whatsapp" required placeholder="Contoh: 08123456789">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="nama@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="destinasi">Destinasi Pilihan</label>
+          <select id="destinasi" required>
+            <!-- JS dynamic dataset options -->
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="peserta">Jumlah Peserta</label>
+            <input type="number" id="peserta" min="1" value="1" required>
+          </div>
+          <div class="form-group">
+            <label for="tanggal">Tanggal Keberangkatan</label>
+            <input type="date" id="tanggal" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="paket">Pilihan Paket</label>
+          <select id="paket" required>
+            <option value="Standard Package">Standard Package</option>
+            <option value="Premium Package">Premium Package</option>
+            <option value="Custom / Private Tour">Custom / Private Tour</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="catatan">Catatan Tambahan</label>
+          <textarea id="catatan" rows="3" placeholder="Permintaan khusus atau pertanyaan..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fa-brands fa-whatsapp"></i> Lanjutkan Booking via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // DATA 20 DESTINASI
+    const destinationsData = [
+      { id: 1, title: 'Bali', location: 'Indonesia', categories: ['Populer', 'Pantai', 'Budaya'], price: 'Rp899.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80', desc: 'Nikmati keindahan kebudayaan dan pantai tropis Bali.' },
+      { id: 2, title: 'Yogyakarta', location: 'Indonesia', categories: ['Populer', 'Budaya', 'Candi', 'Kota'], price: 'Rp499.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=600&q=80', desc: 'Kota budaya penuh warisan sejarah dan kuliner khas.' },
+      { id: 3, title: 'Lombok', location: 'Indonesia', categories: ['Populer', 'Pantai', 'Gunung'], price: 'Rp950.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1570789210967-2cac24afeb00?auto=format&fit=crop&w=600&q=80', desc: 'Keindahan alam pesisir dan kemegahan Gunung Rinjani.' },
+      { id: 4, title: 'Raja Ampat', location: 'Indonesia', categories: ['Populer', 'Alam', 'Pantai'], price: 'Rp3.500.000', rating: 5.0, img: 'https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=600&q=80', desc: 'Surga bawah laut kelas dunia di Papua Barat.' },
+      { id: 5, title: 'Labuan Bajo', location: 'Indonesia', categories: ['Populer', 'Alam', 'Pantai'], price: 'Rp2.200.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=600&q=80', desc: 'Petualangan eksotis bertemu Komodo dan sailing island.' },
+      { id: 6, title: 'Gunung Bromo', location: 'Indonesia', categories: ['Populer', 'Gunung', 'Alam'], price: 'Rp650.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=600&q=80', desc: 'Pemandangan sunrise memukau di lautan pasir Bromo.' },
+      { id: 7, title: 'Candi Borobudur', location: 'Indonesia', categories: ['Populer', 'Candi', 'Monumen', 'Budaya'], price: 'Rp450.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1609946727707-5781a5c68ff8?auto=format&fit=crop&w=600&q=80', desc: 'Candi Buddha terbesar di dunia yang megah.' },
+      { id: 8, title: 'Danau Toba', location: 'Indonesia', categories: ['Populer', 'Alam', 'Budaya'], price: 'Rp1.100.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80', desc: 'Danau vulkanik raksasa dengan lanskap memesona.' },
+      { id: 9, title: 'Gunung Rinjani', location: 'Indonesia', categories: ['Gunung', 'Alam'], price: 'Rp1.250.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1579684947550-22e945225d9a?auto=format&fit=crop&w=600&q=80', desc: 'Pendakian menantang dengan danau Segara Anak.' },
+      { id: 10, title: 'Gunung Merapi', location: 'Indonesia', categories: ['Gunung', 'Alam'], price: 'Rp350.000', rating: 4.7, img: 'https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&w=600&q=80', desc: 'Lava tour Jeep seru menjelajah kaki gunung berapi aktif.' },
+      { id: 11, title: 'Pantai Kuta', location: 'Indonesia', categories: ['Pantai'], price: 'Rp400.000', rating: 4.7, img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80', desc: 'Pantai ikonik Bali favorit wisatawan lokal dan asing.' },
+      { id: 12, title: 'Pantai Pink Lombok', location: 'Indonesia', categories: ['Pantai', 'Alam'], price: 'Rp750.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1506953823976-52e1fdc0149a?auto=format&fit=crop&w=600&q=80', desc: 'Keunikan pasir berwarna merah muda nan estetik.' },
+      { id: 13, title: 'Pantai Tanjung Tinggi', location: 'Indonesia', categories: ['Pantai', 'Alam'], price: 'Rp850.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80', desc: 'Batu granit raksasa eksotis di Belitung.' },
+      { id: 14, title: 'Monumen Nasional / Monas', location: 'Indonesia', categories: ['Monumen', 'Kota'], price: 'Rp250.000', rating: 4.6, img: 'https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=600&q=80', desc: 'Ikon landmark kebanggaan di pusat kota Jakarta.' },
+      { id: 15, title: 'Monumen Jogja Kembali', location: 'Indonesia', categories: ['Monumen', 'Kota', 'Keluarga'], price: 'Rp200.000', rating: 4.7, img: 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=600&q=80', desc: 'Museum sejarah perjuangan di Yogyakarta.' },
+      { id: 16, title: 'Candi Prambanan', location: 'Indonesia', categories: ['Candi', 'Budaya'], price: 'Rp400.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1628102491629-778571d893a3?auto=format&fit=crop&w=600&q=80', desc: 'Kemegahan candi Hindu tertinggi di Indonesia.' },
+      { id: 17, title: 'Kawah Ijen', location: 'Indonesia', categories: ['Alam', 'Gunung'], price: 'Rp700.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80', desc: 'Fenomena langka api biru (blue fire) yang memukau.' },
+      { id: 18, title: 'Ubud', location: 'Indonesia', categories: ['Alam', 'Budaya', 'Keluarga'], price: 'Rp800.000', rating: 4.9, img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80', desc: 'Ketenangan persawahan dan pusat seni budaya Bali.' },
+      { id: 19, title: 'Kota Tua Jakarta', location: 'Indonesia', categories: ['Kota', 'Budaya', 'Lainnya'], price: 'Rp300.000', rating: 4.6, img: 'https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=600&q=80', desc: 'Bangunan kolonial bersejarah dan suasana nostalgia.' },
+      { id: 20, title: 'Taman Safari Bogor', location: 'Indonesia', categories: ['Keluarga', 'Alam', 'Lainnya'], price: 'Rp600.000', rating: 4.8, img: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=600&q=80', desc: 'Wisata konservasi alam interaktif bersama keluarga.' }
+    ];
+
+    // RENDER DESTINATION CARDS
+    const gridContainer = document.getElementById('destinations-grid');
+    const destinasiSelect = document.getElementById('destinasi');
+
+    function renderCards(data) {
+      gridContainer.innerHTML = '';
+      data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'destination-card';
+        card.innerHTML = `
+          <div class="card-image">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="card-badge">${item.categories[0]}</div>
+            <div class="card-rating"><i class="fa-solid fa-star"></i> ${item.rating}</div>
+          </div>
+          <div class="card-content">
+            <div class="card-location"><i class="fa-solid fa-location-dot"></i> ${item.location}</div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-footer">
+              <div class="card-price">
+                <span class="price-label">Mulai dari</span>
+                <span class="price-amount">${item.price}</span>
+              </div>
+              <button class="card-btn" onclick="openBookingModal('${item.title}')">Booking Sekarang <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        `;
+        gridContainer.appendChild(card);
+      });
+    }
+
+    // POPULATE SELECT OPTIONS
+    function populateDestinasiOptions() {
+      destinasiSelect.innerHTML = '';
+      destinationsData.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.title;
+        opt.textContent = item.title;
+        destinasiSelect.appendChild(opt);
+      });
+    }
+
+    // FILTER LOGIC
+    function filterCategory(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === category);
+      });
+
+      if (category === 'Populer') {
+        const populerList = destinationsData.filter(item => item.categories.includes('Populer')).slice(0, 8);
+        renderCards(populerList);
+      } else {
+        const filtered = destinationsData.filter(item => item.categories.includes(category));
+        renderCards(filtered);
+      }
+    }
+
+    function showAllDestinations() {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      renderCards(destinationsData);
+    }
+
+    // MODAL LOGIC
+    const modal = document.getElementById('bookingModal');
+
+    function openBookingModal(destName = '') {
+      modal.classList.add('active');
+      if (destName) {
+        destinasiSelect.value = destName;
+      }
+    }
+
+    function closeBookingModal() {
+      modal.classList.remove('active');
+    }
+
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeBookingModal();
+      }
+    };
+
+    // WHATSAPP FORM SUBMIT
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const nama = document.getElementById('nama').value;
+      const whatsapp = document.getElementById('whatsapp').value;
+      const email = document.getElementById('email').value;
+      const destinasi = document.getElementById('destinasi').value;
+      const peserta = document.getElementById('peserta').value;
+      const tanggal = document.getElementById('tanggal').value;
+      const paket = document.getElementById('paket').value;
+      const catatan = document.getElementById('catatan').value || '-';
+
+      const message = `Halo TravelTop, saya ingin melakukan booking.
+Nama: ${nama}
+No. WhatsApp: ${whatsapp}
+Email: ${email}
+Destinasi: ${destinasi}
+Jumlah peserta: ${peserta}
+Tanggal keberangkatan: ${tanggal}
+Paket: ${paket}
+Catatan: ${catatan}
+
+Mohon informasi selanjutnya mengenai booking saya. Terima kasih.`;
+
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl = `https://wa.me/628132763271?text=${encodedMsg}`;
+      
+      window.open(waUrl, '_blank');
+      closeBookingModal();
+    }
+
+    // FAQ ACCORDION
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // TESTIMONIAL SLIDER CAROUSEL
+    const track = document.getElementById('testimonial-track');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentIndex = 0;
+    const cards = document.querySelectorAll('.testimonial-card');
+
+    function getItemsPerPage() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+
+    function updateSlider() {
+      const itemsPerPage = getItemsPerPage();
+      const maxIndex = cards.length - itemsPerPage;
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      if (currentIndex < 0) currentIndex = 0;
+
+      const cardWidth = cards[0].offsetWidth + 24;
+      track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+
+      // Render dots
+      dotsContainer.innerHTML = '';
+      const numDots = cards.length - itemsPerPage + 1;
+      for (let i = 0; i < numDots; i++) {
+        const dot = document.createElement('div');
+        dot.className = `dot ${i === currentIndex ? 'active' : ''}`;
+        dot.addEventListener('click', () => {
+          currentIndex = i;
+          updateSlider();
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      const itemsPerPage = getItemsPerPage();
+      if (currentIndex < cards.length - itemsPerPage) {
+        currentIndex++;
+      } else {
+        currentIndex = 0;
+      }
+      updateSlider();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+      } else {
+        currentIndex = cards.length - getItemsPerPage();
+      }
+      updateSlider();
+    });
+
+    // Auto Slide with hover pause
+    let slideInterval = setInterval(() => nextBtn.click(), 4000);
+    const sliderEl = document.querySelector('.testimonial-slider');
+    sliderEl.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    sliderEl.addEventListener('mouseleave', () => {
+      slideInterval = setInterval(() => nextBtn.click(), 4000);
+    });
+
+    window.addEventListener('resize', updateSlider);
+
+    // NAVBAR STICKY & SCROLL SPY
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // MOBILE MENU TOGGLE
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('active'));
+    });
+
+    // INITIAL SETUP
+    filterCategory('Populer');
+    populateDestinasiOptions();
+    setTimeout(updateSlider, 200);
+  </script>
+</body>
+</html>
